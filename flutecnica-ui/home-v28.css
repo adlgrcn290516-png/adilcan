@@ -1,6 +1,6 @@
 /* ═════════════════════════════════════════════════════════════
    v28 — Sade kurumsal katman (shadcn tasarım dili: düz yüzey, 1px çizgi, küçük radius)
-   home.blade.php içindeki ilk <style> bloğunun EN SONUNA, </style>'dan önce yapıştırın.
+   (Bu dosyanin tamami, home.blade.php icindeki ilk stil blogunun sonuna eklenir.)
    ═════════════════════════════════════════════════════════════ */
 .fl-home{
   --background:#fff; --foreground:#0A1828; --muted:#F4F6F9; --muted-foreground:#56677A;
