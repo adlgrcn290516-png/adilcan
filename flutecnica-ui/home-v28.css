@@ -1,0 +1,121 @@
+/* ═════════════════════════════════════════════════════════════
+   v28 — Sade kurumsal katman (shadcn tasarım dili: düz yüzey, 1px çizgi, küçük radius)
+   home.blade.php içindeki ilk <style> bloğunun EN SONUNA, </style>'dan önce yapıştırın.
+   ═════════════════════════════════════════════════════════════ */
+.fl-home{
+  --background:#fff; --foreground:#0A1828; --muted:#F4F6F9; --muted-foreground:#56677A;
+  --border:#E2E8F0; --input:#D5DDE8; --ring:#1D426A; --primary:#11273D; --accent:#EDF1F7;
+  --radius:8px;
+}
+
+/* 1) Gradyan metin, dekoratif numara, ışık/köşe süsleri kapalı */
+body .fl-home :is(.section-title span,.section-title .yel,.eng-tools .section-title .yel,.cq__title span,.hero--signature .hero__title .blue,.hero--signature .hero__title .yel){
+  background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;filter:none !important;
+}
+body .fl-home :is(.section-title span,.section-title .yel,.eng-tools .section-title .yel){color:var(--ring) !important}
+body .fl-home .hero--signature .hero__title .blue{color:#fff !important}
+body .fl-home .hero--signature .hero__title .yel,body .fl-home .cq__title span{color:#C8B98E !important}
+body .fl-home .section-index,
+body .fl-home .hero__edge,
+body .fl-home .hero__glow,
+body .fl-home .fx-spot{display:none !important}
+@media (prefers-reduced-motion:no-preference){
+  body .fl-home :is(.products,.facts,.compare,.eng-tools,.pdf-docs,.tolc,.faq,.gloss,.vid-map,.about,.cq)::after{display:none}
+}
+body .fl-home .section-tag{font-family:var(--ff);font-size:12px;letter-spacing:.08em;color:var(--muted-foreground)}
+body .fl-home .section-tag::before{width:14px;height:2px;background:var(--ring) !important}
+body .fl-home .section-title{letter-spacing:-.02em;font-weight:650}
+
+/* 2) Butonlar */
+body .fl-home :is(.fl-btn-primary,.fl-btn-outline,.tolc__btn,.cq__btn,.hero__primary,.hero__secondary,.hero__card-cta,.products__link,.faq__help-tel){border-radius:var(--radius) !important}
+body .fl-home .fl-btn-primary,body .fl-home .tolc .tolc__btn:not(.tolc__btn--ghost){background:var(--primary) !important;box-shadow:none !important}
+body .fl-home .fl-btn-primary:hover{background:#183452 !important;transform:none}
+body .fl-home .fl-btn-outline{border:1px solid var(--input);background:#fff}
+body .fl-home .fl-btn-outline:hover{background:var(--accent);color:var(--primary);border-color:var(--ring);transform:none}
+body .fl-home .hero--signature .hero__primary{background:#fff !important;color:var(--primary) !important}
+body .fl-home .hero--signature .hero__primary:hover{background:var(--accent) !important}
+body .fl-home :is(.fl-btn-primary,.hero__card-cta,.cq__btn)::before{display:none}
+
+/* 3) Kartlar: 1px çizgi, 12px radius, gölge/yükselme yok */
+body .fl-home :is(.prod-card,.pdf__card,.eng__tool,.faq__item,.facts__grid,.fx-table,.gloss__item,.cmp-pick,.post-card,.testi__card,.tolc__block,.tolc__guide,.vid-map__map){
+  border:1px solid var(--border);border-radius:12px;box-shadow:none !important;
+}
+@media (hover:hover){
+  body .fl-home :is(.prod-card,.pdf__card,.eng__tool,.post-card):hover,
+  body .fl-home :is(.prod-card,.pdf__card,.eng__tool):focus-within{transform:none !important;border-color:var(--ring);box-shadow:none !important}
+  body .fl-home .faq__item:hover,body .fl-home .gloss__item:hover{border-color:var(--ring)}
+}
+body .fl-home .prod-card::after,body .fl-home .prod-card::before,body .fl-home .eng__tool::before,body .fl-home .facts__item::before{display:none !important}
+body .fl-home .prod-card__img::after{display:none}
+body .fl-home .prod-card__badge{background:#fff;color:var(--foreground);border:1px solid var(--border);font-family:var(--ff);backdrop-filter:none}
+body .fl-home .prod-card__badge--brand{background:var(--primary);color:#fff;border-color:var(--primary)}
+body .fl-home .prod-card:hover .prod-card__img img{transform:none}
+body .fl-home .prod-card__arrow{background:var(--muted)}
+body .fl-home .prod-card:hover .prod-card__arrow{background:var(--primary)}
+
+/* 4) Mühendislik araçları: tek renk (gökkuşağı yok) */
+body .fl-home .eng-tools .eng__tool{--tc:#1D426A !important;--tc-soft:#EDF1F7 !important;--tc-dk:#11273D !important;background:#fff}
+body .fl-home .eng-tools .eng__tool::after{display:none}
+body .fl-home .eng-tools .eng__tool-ico{background:var(--muted) !important;box-shadow:none !important;border:1px solid var(--border);border-radius:10px}
+body .fl-home .eng-tools .eng__tool-ico svg{fill:var(--primary)}
+body .fl-home .eng-tools .eng__tool-cat{color:var(--muted-foreground);font-weight:700}
+body .fl-home .eng-tools .is-feat .eng__tool-pop{background:var(--primary)}
+body .fl-home .eng-tools .is-feat .eng__tool{background:var(--muted)}
+body .fl-home .eng-tools .eng__tool-arrow{background:transparent}
+body .fl-home .eng__badge{background:var(--muted) !important;border-color:var(--border) !important;color:var(--foreground) !important}
+body .fl-home section.eng-tools{background:#fff}
+body .fl-home section.eng-tools::before{display:none}
+body .fl-home .eng-tools .eng__footer{background:var(--muted);border-color:var(--border)}
+
+/* 5) Tablolar: açık başlık, altın çizgi yok */
+body .fl-home :is(.fx-table .spec thead th,.compare .fx-table .spec thead th,.tolc .tolc__table thead th,.tolc .tolc__lib-table th,.spec th){
+  background:var(--muted) !important;color:var(--foreground) !important;border-bottom:1px solid var(--border) !important;
+}
+body .fl-home .tolc__table thead th .th-sub{color:var(--muted-foreground)}
+body .fl-home .compare .fx-table__head{background:#fff}
+body .fl-home .compare .fx-table__note{background:var(--muted)}
+body .fl-home .compare .fx-table .spec tbody tr.is-mil th,body .fl-home .compare .fx-table .spec tbody tr.is-boru th{box-shadow:none}
+body .fl-home .compare .fx-pill{border-radius:6px}
+
+/* 6) SSS: çizgili akordeon */
+body .fl-home .faq__item{border-radius:0;border-width:0 0 1px;background:transparent}
+body .fl-home .faq__item::before{display:none}
+body .fl-home .faq__item[open]{box-shadow:none}
+body .fl-home .faq__list{gap:0}
+
+/* 7) Formlar ve odak halkası */
+body .fl-home :is(.tolc__field--dia input,.tolc__chipbox,.tolc__adv-field input,.tolc__adv-field select){border:1px solid var(--input);border-radius:var(--radius);background:#fff}
+body .fl-home :is(.tolc__field--dia input:focus,.tolc__chipbox.is-focus,.tolc__adv-field input:focus,.tolc__adv-field select:focus){border-color:var(--ring);box-shadow:0 0 0 3px rgba(29,66,106,.15)}
+body .fl-home :is(.tolc__dia-preset,.tolc__quick-btn,.tolc__preset,.tolc__goal-btn,.tolc__tool-btn,.pfilter__btn,.tolc__lib-apply){border-radius:var(--radius)}
+body .fl-home .pfilter__btn.is-on{background:var(--primary);border-color:var(--primary)}
+body .fl-home :focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+
+/* 8) ISO tolerans konsolu: düz üst çubuk */
+body .fl-home .tolc__bar{background:var(--muted);color:var(--foreground);border-bottom:1px solid var(--border)}
+body .fl-home .tolc__bar-dots{display:none}
+body .fl-home .tolc__bar-tags span{border-color:var(--border);color:var(--muted-foreground)}
+body .fl-home .tolc .tolc__panel{border-radius:12px;border-color:var(--border);box-shadow:none}
+body .fl-home .tolc .tolc__toolbar,body .fl-home .tolc .tolc__presets,body .fl-home .tolc .tolc__goal{background:var(--muted);border-color:var(--border);border-radius:var(--radius)}
+body .fl-home .tolc .tolc__block-title .ico{background:var(--primary)}
+
+/* 9) Hero kartı ve hızlı teklif paneli: sade */
+body .fl-home .hero--signature .hero__card{border-radius:12px;backdrop-filter:none}
+body .fl-home .hero--signature .hero__card::before{display:none}
+body .fl-home .hero--signature .hero__card-cta{background:#fff}
+body .fl-home .hero--signature .hero__stat,body .fl-home .hero__proof{border-radius:var(--radius)}
+body .fl-home .cq__panel{border-radius:12px;background:var(--primary);box-shadow:none}
+body .fl-home .cq__panel::before{display:none}
+body .fl-home .cq__media{border-radius:var(--radius)}
+body .fl-home .faq__help,body .fl-home .pdf__item--featured .pdf__card{background:var(--primary);box-shadow:none}
+body .fl-home .faq__help::after,body .fl-home .pdf__item--featured .pdf__card::after{display:none}
+body .fl-home .facts__answer,body .fl-home .compare__answer,body .fl-home .tolc__guide-answer{background:var(--muted);border-color:var(--border);border-left-color:var(--ring);border-radius:var(--radius)}
+
+/* ═════ v28b — master ile mobil çakışma düzeltmesi ═════ */
+@media (max-width:767.98px){
+  /* Alt iletişim çubuğu görünürken yüzen WhatsApp gizlenir (çubukta zaten var) */
+  body:has(.mbar.is-on) .modern-floating-wtsp{display:none !important}
+  /* Dil çubuğu iletişim çubuğunun üstüne çıkar */
+  body:has(.mbar.is-on) #fl-lang{bottom:calc(84px + env(safe-area-inset-bottom,0px)) !important}
+  .fl-home .mbar{border-radius:12px;background:#0A1828}
+  .fl-home .mbar__a{border-radius:8px}
+}
